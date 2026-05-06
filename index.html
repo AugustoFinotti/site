@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About | Augusto Finotti</title>
+    <link rel="icon" type="image/png" href="./assets/favicon.png" />
+    <link rel="shortcut icon" href="./assets/favicon.png" />
+
+    <script>
+      (() => {
+        try {
+          const savedTheme = localStorage.getItem("spotlight-theme");
+          document.documentElement.dataset.theme =
+            savedTheme === "light" ? "light" : "dark";
+        } catch {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
+
+    <style>
+      :root {
+        color-scheme: dark;
+        --theme-duration: 900ms;
+        --theme-easing: cubic-bezier(0.4, 0, 0.2, 1);
+        --canvas: 24 24 27;
+        --panel: 26 27 31;
+        --panel-soft: 32 33 39;
+        --line: 42 43 49;
+        --text-main: 245 245 247;
+        --text-soft: 161 161 170;
+        --text-muted: 113 113 122;
+        --brand-blue: 36 121 221;
+        --brand-green: 88 196 90;
+        --glow-a: 255 255 255;
+        --glow-b: 161 161 170;
+        --shadow-soft: 0 24px 60px rgba(0, 0, 0, 0.28);
+      }
+
+      html[data-theme="light"] {
+        color-scheme: light;
+        --canvas: 244 244 245;
+        --panel: 250 250 250;
+        --panel-soft: 228 228 231;
+        --line: 212 212 216;
+        --text-main: 39 39 42;
+        --text-soft: 82 82 91;
+        --text-muted: 113 113 122;
+        --brand-blue: 33 96 171;
+        --brand-green: 72 153 73;
+        --glow-a: 255 255 255;
+        --glow-b: 203 213 225;
+        --shadow-soft: 0 20px 45px rgba(15, 23, 42, 0.08);
+      }
+
+      .theme-glow-primary {
+        background: radial-gradient(
+          circle,
+          rgba(var(--glow-a), 0.08) 0%,
+          rgba(var(--glow-a), 0) 70%
+        );
+      }
+
+      .theme-glow-secondary {
+        background: radial-gradient(
+          circle,
+          rgba(var(--glow-b), 0.1) 0%,
+          rgba(var(--glow-b), 0) 72%
+        );
+      }
+
+      html[data-theme="light"] .theme-glow-primary {
+        background: radial-gradient(
+          circle,
+          rgba(var(--glow-a), 0.82) 0%,
+          rgba(var(--glow-a), 0) 68%
+        );
+      }
+
+      html[data-theme="light"] .theme-glow-secondary {
+        background: radial-gradient(
+          circle,
+          rgba(var(--glow-b), 0.34) 0%,
+          rgba(var(--glow-b), 0) 72%
+        );
+      }
+
+      .site-logo-dark {
+        display: block;
+      }
+
+      .site-logo-light {
+        display: none;
+      }
+
+      html[data-theme="light"] .site-logo-dark {
+        display: none;
+      }
+
+      html[data-theme="light"] .site-logo-light {
+        display: block;
+      }
+
+      .mobile-menu summary {
+        list-style: none;
+      }
+
+      .mobile-menu summary::-webkit-details-marker {
+        display: none;
+      }
+
+      html.theme-switching,
+      html.theme-switching body,
+      html.theme-switching body *,
+      html.theme-switching body *::before,
+      html.theme-switching body *::after {
+        transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, opacity;
+        transition-duration: var(--theme-duration);
+        transition-timing-function: var(--theme-easing);
+      }
+    </style>
+
+    <!--
+      Tailwind via CDN para facilitar testes rapidos.
+      Se voce quiser migrar depois para um projeto Vite/Next, a estrutura HTML continua reaproveitavel.
+    -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              canvas: "rgb(var(--canvas) / <alpha-value>)",
+              panel: "rgb(var(--panel) / <alpha-value>)",
+              panelSoft: "rgb(var(--panel-soft) / <alpha-value>)",
+              line: "rgb(var(--line) / <alpha-value>)",
+              textMain: "rgb(var(--text-main) / <alpha-value>)",
+              textSoft: "rgb(var(--text-soft) / <alpha-value>)",
+              textMuted: "rgb(var(--text-muted) / <alpha-value>)",
+              brandBlue: "rgb(var(--brand-blue) / <alpha-value>)",
+              brandGreen: "rgb(var(--brand-green) / <alpha-value>)",
+              accent: "#f4f4f5",
+            },
+            fontFamily: {
+              sans: ["ui-sans-serif", "system-ui", "sans-serif"],
+            },
+            boxShadow: {
+              soft: "var(--shadow-soft)",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="min-h-screen bg-canvas text-textMain antialiased transition-colors duration-[900ms]">
+    <!--
+      Fundo decorativo:
+      Ajuste os gradientes abaixo para deixar o visual mais claro, mais escuro
+      ou com outra cor de destaque.
+    -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden">
+      <div
+        class="theme-glow-primary absolute left-[-12rem] top-[-10rem] h-[26rem] w-[26rem] rounded-full blur-3xl"
+      ></div>
+      <div
+        class="theme-glow-secondary absolute bottom-[-16rem] right-[-8rem] h-[24rem] w-[24rem] rounded-full blur-3xl"
+      ></div>
+    </div>
+
+    <div class="relative mx-auto min-h-screen max-w-[1280px] px-5 pb-16 pt-5 sm:px-8 lg:px-10">
+      <!--
+        HEADER:
+        - Navegacao central em desktop
+        - Botao visual no canto direito
+        - Em telas menores, os itens quebram mantendo a mesma estetica
+      -->
+      <header class="flex items-center justify-between gap-3 min-[900px]:grid min-[900px]:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] min-[900px]:gap-4">
+        <a
+          href="./index.html"
+          class="flex h-14 shrink-0 items-center justify-self-start"
+          title="Ir para About"
+          aria-label="Ir para About"
+        >
+          <img
+            src="./assets/Logotipo.png"
+            alt="Logotipo Augusto Finotti"
+            class="site-logo-dark h-10 w-auto shrink-0 min-[900px]:h-12 lg:h-14"
+          />
+          <img
+            src="./assets/logotipo-preto.png"
+            alt="Logotipo Augusto Finotti"
+            class="site-logo-light h-10 w-auto shrink-0 min-[900px]:h-12 lg:h-14"
+          />
+        </a>
+
+        <nav
+          class="hidden max-w-full flex-wrap items-center justify-center justify-self-center gap-4 rounded-full border border-line/40 bg-panel px-5 py-2 shadow-soft transition-colors duration-[900ms] min-[900px]:flex min-[900px]:px-6"
+          aria-label="Navegacao principal"
+        >
+          <!--
+            Edite os textos ou links do menu aqui.
+            Para marcar uma pagina ativa, troque a opacidade ou adicione outro estilo.
+          -->
+          <a
+            href="./index.html"
+            aria-current="page"
+            class="rounded-full bg-panelSoft/80 px-5 py-1.5 text-[15px] font-semibold text-textMain transition hover:bg-panelSoft/80 hover:text-textMain"
+            >About</a
+          >
+          <a
+            href="./certs.html"
+            class="rounded-full px-5 py-1.5 text-[15px] font-semibold text-textMain transition hover:bg-panelSoft/80 hover:text-textMain"
+            >Certs</a
+          >
+          <a
+            href="./blog.html"
+            class="rounded-full px-5 py-1.5 text-[15px] font-semibold text-textMain transition hover:bg-panelSoft/80 hover:text-textMain"
+            >Blog</a
+          >
+          <a
+            href="./ebook.html"
+            class="rounded-full px-5 py-1.5 text-[15px] font-semibold text-textMain transition hover:bg-panelSoft/80 hover:text-textMain"
+            >E-book</a
+          >
+        </nav>
+
+        <div class="flex items-center gap-3 min-[900px]:justify-self-end">
+          <details class="mobile-menu relative min-[900px]:hidden">
+            <summary
+              class="grid h-14 w-14 cursor-pointer place-items-center rounded-full border border-line bg-panel text-textSoft transition hover:border-line/90 hover:bg-panelSoft/60 hover:text-textMain"
+              aria-label="Abrir menu"
+              title="Abrir menu"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                class="h-6 w-6"
+                aria-hidden="true"
+              >
+                <path stroke-linecap="round" d="M5 8.25h14" />
+                <path stroke-linecap="round" d="M5 12h14" />
+                <path stroke-linecap="round" d="M5 15.75h14" />
+              </svg>
+            </summary>
+
+            <nav
+              class="absolute right-0 top-[calc(100%+0.75rem)] z-20 flex w-60 flex-col gap-1 rounded-[1.75rem] border border-line/70 bg-panel/95 p-3 shadow-soft backdrop-blur transition-colors duration-[900ms]"
+              aria-label="Navegacao principal mobile"
+            >
+              <a
+                href="./index.html"
+                aria-current="page"
+                class="rounded-2xl bg-panelSoft/80 px-4 py-3 text-sm font-semibold text-textMain transition hover:bg-panelSoft/80"
+                >About</a
+              >
+              <a
+                href="./certs.html"
+                class="rounded-2xl px-4 py-3 text-sm font-semibold text-textMain transition hover:bg-panelSoft/80"
+                >Certs</a
+              >
+              <a
+                href="./blog.html"
+                class="rounded-2xl px-4 py-3 text-sm font-semibold text-textMain transition hover:bg-panelSoft/80"
+                >Blog</a
+              >
+              <a
+                href="./ebook.html"
+                class="rounded-2xl px-4 py-3 text-sm font-semibold text-textMain transition hover:bg-panelSoft/80"
+                >E-book</a
+              >
+            </nav>
+          </details>
+
+          <button
+            id="theme-toggle"
+            type="button"
+            class="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-line bg-panel text-textSoft transition hover:border-line/90 hover:bg-panelSoft/60 hover:text-textMain"
+            aria-label="Alternar modo claro"
+            aria-pressed="false"
+            title="Alternar tema"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              class="h-6 w-6"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.4 6.4 0 1 0 9.8 9.8Z"
+              />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!--
+        HERO PRINCIPAL:
+        Bloco com foco em desktop, margens largas e leitura confortavel.
+        Em mobile, os tamanhos diminuem e os espacos encurtam automaticamente.
+      -->
+      <main
+        id="about"
+        class="flex min-h-[calc(100vh-7rem)] items-center pt-8 sm:pt-10 lg:pt-12"
+      >
+        <section class="w-full max-w-[72rem] px-2 py-4 sm:px-4 sm:py-6 lg:px-8 lg:py-10">
+          <!--
+            Avatar:
+            A imagem esta salva em ./assets/perfil-fundo-cinza.png.
+            O tamanho voltou ao padrao original e o fundo branco foi removido.
+          -->
+          <br><img
+            src="./assets/perfil-fundo-cinza.png"
+            alt="Foto de perfil"
+            class="mb-10 h-20 w-20 rounded-full object-cover object-center shadow-soft"
+          />
+
+          <!--
+            Titulo principal:
+            Os destaques usam as cores definidas no Tailwind:
+            - text-brandBlue para azul
+            - text-brandGreen para verde
+          -->
+          <h1
+            class="max-w-[60rem] text-[1.9rem] font-bold leading-[1.08] tracking-[0.01em] text-textMain sm:text-[2.5rem] lg:text-[2.3rem] lg:leading-[1.02]"
+          ><br>
+            Meu trabalho &eacute; garantir que a
+            <span class="text-brandBlue">Infraestrutura de T.I.</span>
+            funcione de maneira correta e
+            <span class="text-brandGreen">segura</span>.<br>
+          </h1><br>
+
+          <!--
+            Texto de apoio:
+            Edite este paragrafo para biografia, resumo profissional
+            ou apresentacao institucional.
+          -->
+          <p
+            class="mt-8 max-w-3xl text-sm leading-7 text-textSoft sm:text-lg sm:leading-9"
+          >
+            Sou tecnólogo em segurança da informação, pós graduando em Blue Team Operations
+            pela FIAP e estou desenvolvendo um e-book sobre LGPD no setor de T.I.
+            que será lançado em breve.
+            Tenho experiência com instalação e configuração de servidores, roterboards,
+            access points, switches, suporte in loco e remoto, atendimento direto
+            ao usuário e reparo de notebooks e desktops.
+          </p>
+
+          <!--
+            Links sociais:
+            Troque os hrefs pelos seus perfis.
+            A ordem atual foi ajustada para WhatsApp, GitHub e LinkedIn.
+          -->
+          <div class="mt-2.5 flex flex-wrap items-center gap-4 sm:gap-5">
+            <a
+              href="https://wa.me/5514997055532?text=Ol%C3%A1%20Augusto,%20vim%20pelo%20seu%20site%20e%20gostaria%20de%20algumas%20informa%C3%A7%C3%B5es."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex h-12 w-12 items-center justify-center rounded-full border border-transparent text-textMuted transition hover:border-line/70 hover:bg-panelSoft/80 hover:text-[#25D366]"
+              aria-label="WhatsApp"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                class="h-6 w-6"
+                aria-hidden="true"
+              >
+                <path
+                  d="M19.05 4.93A9.9 9.9 0 0 0 12 2a9.93 9.93 0 0 0-8.6 14.9L2 22l5.25-1.37A9.9 9.9 0 0 0 12 21.8h.01A9.93 9.93 0 0 0 21.93 12a9.86 9.86 0 0 0-2.88-7.07ZM12 20.13h-.01a8.23 8.23 0 0 1-4.2-1.15l-.3-.18-3.11.81.83-3.03-.2-.31a8.25 8.25 0 1 1 7 3.86Zm4.52-6.17c-.25-.13-1.47-.73-1.7-.81-.23-.09-.4-.13-.56.12-.17.24-.64.8-.79.97-.14.16-.3.18-.55.06-.25-.13-1.07-.39-2.03-1.25-.75-.67-1.25-1.5-1.4-1.75-.15-.24-.02-.37.11-.5.12-.12.25-.3.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.84-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.24-.86.84-.86 2.05s.88 2.39 1 2.55c.13.16 1.73 2.64 4.18 3.7.58.25 1.04.4 1.39.52.58.18 1.1.15 1.52.09.46-.07 1.47-.6 1.68-1.17.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.47-.28Z"
+                />
+              </svg>
+            </a>
+
+            <a
+              href="https://github.com/AugustoFinotti"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex h-12 w-12 items-center justify-center rounded-full border border-transparent text-textMuted transition hover:border-line/70 hover:bg-panelSoft/80 hover:text-[#6E5494]"
+              aria-label="GitHub"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                class="h-6 w-6"
+                aria-hidden="true"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M12 2C6.477 2 2 6.59 2 12.252c0 4.53 2.865 8.374 6.839 9.73.5.095.683-.223.683-.495 0-.244-.009-.891-.014-1.75-2.782.62-3.369-1.385-3.369-1.385-.455-1.183-1.11-1.498-1.11-1.498-.908-.637.069-.624.069-.624 1.004.072 1.532 1.06 1.532 1.06.892 1.568 2.341 1.116 2.91.853.091-.664.35-1.117.636-1.374-2.221-.26-4.555-1.146-4.555-5.103 0-1.127.392-2.049 1.034-2.771-.104-.261-.448-1.312.098-2.735 0 0 .843-.278 2.762 1.058A9.35 9.35 0 0 1 12 6.836c.85.004 1.706.117 2.504.343 1.918-1.336 2.759-1.058 2.759-1.058.548 1.423.204 2.474.1 2.735.644.722 1.032 1.644 1.032 2.77 0 3.967-2.338 4.84-4.566 5.094.359.319.679.948.679 1.911 0 1.379-.012 2.492-.012 2.83 0 .274.18.594.688.493C19.138 20.622 22 16.78 22 12.252 22 6.59 17.523 2 12 2Z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/augusto-finotti-oliveira-a7b444196"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex h-12 w-12 items-center justify-center rounded-full border border-transparent text-textMuted transition hover:border-line/70 hover:bg-panelSoft/80 hover:text-[#0A66C2]"
+              aria-label="LinkedIn"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                class="h-6 w-6"
+                aria-hidden="true"
+              >
+                <path
+                  d="M6.94 8.5A1.57 1.57 0 1 0 6.94 5.36a1.57 1.57 0 0 0 0 3.14ZM5.58 9.69h2.73V18H5.58V9.69Zm4.43 0h2.62v1.13h.04c.36-.69 1.25-1.41 2.57-1.41 2.75 0 3.26 1.82 3.26 4.19V18h-2.73v-3.9c0-.93-.02-2.13-1.3-2.13-1.3 0-1.5 1.01-1.5 2.06V18h-2.73V9.69Z"
+                />
+              </svg>
+            </a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="bg-black text-white">
+      <!--
+        Rodape compartilhado:
+        - Mantem fundo preto fixo, independente do tema
+        - O logotipo pode ser trocado em ./assets/Logotipo.png
+        - Os links de navegacao abaixo podem ser reutilizados nas demais paginas
+      -->
+      <div class="mx-auto max-w-[1280px] px-5 py-12 sm:px-8 lg:px-10 lg:py-14">
+        <div class="flex flex-col gap-8">
+          <div class="flex items-center">
+            <img
+              src="./assets/Logotipo.png"
+              alt="Logotipo Augusto Finotti"
+              class="h-12 w-auto sm:h-14 lg:h-16"
+            />
+          </div>
+
+          <div class="h-px w-full bg-white/55"></div>
+
+          <div class="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
+            <div class="space-y-3">
+              <a
+                href="mailto:augstofoliver@gmail.com"
+                class="inline-flex items-center gap-2 text-sm text-white/85 transition hover:text-[#EA4335]"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  class="h-4 w-4"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 6.75A2.25 2.25 0 0 1 5.25 4.5h13.5A2.25 2.25 0 0 1 21 6.75v10.5A2.25 2.25 0 0 1 18.75 19.5H5.25A2.25 2.25 0 0 1 3 17.25V6.75Zm2.11-.75 6.89 5.51L18.89 6H5.11Zm14.39 1.92-6.56 5.25a1.5 1.5 0 0 1-1.88 0L4.5 7.92v9.33c0 .41.34.75.75.75h13.5c.41 0 .75-.34.75-.75V7.92Z"
+                  />
+                </svg>
+                <span>augstofoliver@gmail.com</span>
+              </a>
+
+              <div>
+                <a
+                  href="https://www.linkedin.com/in/augusto-finotti-oliveira-a7b444196"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 text-sm text-white/85 transition hover:text-[#0A66C2]"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    class="h-4 w-4"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M6.94 8.5A1.57 1.57 0 1 0 6.94 5.36a1.57 1.57 0 0 0 0 3.14ZM5.58 9.69h2.73V18H5.58V9.69Zm4.43 0h2.62v1.13h.04c.36-.69 1.25-1.41 2.57-1.41 2.75 0 3.26 1.82 3.26 4.19V18h-2.73v-3.9c0-.93-.02-2.13-1.3-2.13-1.3 0-1.5 1.01-1.5 2.06V18h-2.73V9.69Z"
+                    />
+                  </svg>
+                  <span>LinkedIn</span>
+                </a>
+              </div>
+            </div>
+
+            <nav
+              class="flex flex-col gap-4 text-left sm:flex-row sm:items-center sm:gap-8 lg:gap-12"
+              aria-label="Navegacao do rodape"
+            >
+              <a href="./index.html" class="text-base text-white transition hover:text-white/80"
+                >About</a
+              >
+              <a
+                href="./certs.html"
+                class="text-base text-white/65 transition hover:text-white"
+                >Certs</a
+              >
+              <a
+                href="./blog.html"
+                class="text-base text-white/65 transition hover:text-white"
+                >Blog</a
+              >
+              <a
+                href="./ebook.html"
+                class="text-base text-white/65 transition hover:text-white"
+                >E-book</a
+              >
+            </nav>
+          </div>
+
+          <p class="pt-4 text-center text-[11px] tracking-[0.24em] text-white/65">
+            Desenvolvido por Augusto Finotti - &copy; 2026
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (() => {
+        const storageKey = "spotlight-theme";
+        const themeToggle = document.getElementById("theme-toggle");
+
+        if (!themeToggle) {
+          return;
+        }
+
+        let themeSwitchTimeout;
+
+        const beginThemeTransition = () => {
+          document.documentElement.classList.add("theme-switching");
+          window.clearTimeout(themeSwitchTimeout);
+          themeSwitchTimeout = window.setTimeout(() => {
+            document.documentElement.classList.remove("theme-switching");
+          }, 900);
+        };
+
+        const applyTheme = (theme) => {
+          const nextTheme = theme === "light" ? "light" : "dark";
+          document.documentElement.dataset.theme = nextTheme;
+          themeToggle.setAttribute(
+            "aria-label",
+            nextTheme === "light" ? "Ativar modo escuro" : "Ativar modo claro"
+          );
+          themeToggle.setAttribute(
+            "aria-pressed",
+            String(nextTheme === "light")
+          );
+          themeToggle.title =
+            nextTheme === "light" ? "Ativar modo escuro" : "Ativar modo claro";
+        };
+
+        applyTheme(document.documentElement.dataset.theme);
+
+        themeToggle.addEventListener("click", () => {
+          const nextTheme =
+            document.documentElement.dataset.theme === "light"
+              ? "dark"
+              : "light";
+
+          beginThemeTransition();
+          requestAnimationFrame(() => {
+            applyTheme(nextTheme);
+          });
+
+          try {
+            localStorage.setItem(storageKey, nextTheme);
+          } catch {
+            // Ignora falha de persistencia para manter o toggle funcional.
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
